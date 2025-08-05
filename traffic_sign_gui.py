@@ -10,7 +10,7 @@ class TrafficSignDetectorGUI:
     def __init__(self, root):
         self.root = root
         self.root.title("Traffic Sign Detector - YOLOv8")
-        self.root.geometry("1000x700")
+        self.root.geometry("1366x768")  # Changed to 1366x768
         self.root.configure(bg='#2c3e50')
         
         # Initialize model
@@ -94,7 +94,7 @@ class TrafficSignDetectorGUI:
         # Reset Button
         self.reset_btn = tk.Button(
             button_frame,
-            text="🔄 Reset",
+            text="🗑️ Clear Image",  # Changed from "🔄 Reset" to "🗑️ Clear Image"
             command=self.reset_image,
             font=("Arial", 12, "bold"),
             bg='#e74c3c',
@@ -161,7 +161,7 @@ class TrafficSignDetectorGUI:
         # Text widget for results
         self.results_text = tk.Text(
             results_frame,
-            height=6,
+            height=4,  # Reduced from 6 to give more space to image
             font=("Arial", 10),
             bg='#2c3e50',
             fg='#ecf0f1',
@@ -184,7 +184,7 @@ class TrafficSignDetectorGUI:
             elif event.widget == self.predict_btn:
                 event.widget.configure(bg='#27ae60')
             elif event.widget == self.reset_btn:
-                event.widget.configure(bg='#e74c3c')
+                event.widget.configure(bg='#e74c3c')  # Keep red color for clear functionality
         
         for btn in [self.load_btn, self.predict_btn, self.reset_btn]:
             btn.bind('<Enter>', on_enter)
@@ -234,7 +234,7 @@ class TrafficSignDetectorGUI:
         
         if canvas_width <= 1 or canvas_height <= 1:
             # Canvas not yet rendered, use default size
-            canvas_width, canvas_height = 600, 400
+            canvas_width, canvas_height = 800, 600  # Increased from 600, 400
         
         # Calculate scaling factor
         img_height, img_width = image.shape[:2]
@@ -376,10 +376,15 @@ class TrafficSignDetectorGUI:
     
     def reset_image(self):
         """Reset the image to original state"""
-        if self.original_image is not None:
-            self.display_image(self.original_image)
-            self.results_text.delete(1.0, tk.END)
-            self.results_text.insert(tk.END, "Image reset to original state.")
+        self.original_image = None
+        self.displayed_image = None
+        self.photo = None
+        self.image_path = None
+        self.canvas.delete("all")
+        self.results_text.delete(1.0, tk.END)
+        self.results_text.insert(tk.END, "Image cleared. Please load a new image.")
+        self.predict_btn.configure(state=tk.DISABLED)
+        self.reset_btn.configure(state=tk.DISABLED)
 
 def main():
     root = tk.Tk()

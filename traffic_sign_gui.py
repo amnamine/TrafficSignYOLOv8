@@ -40,37 +40,37 @@ class TrafficSignDetectorGUI:
         """Setup the user interface"""
         # Main container
         main_frame = tk.Frame(self.root, bg='#2c3e50')
-        main_frame.pack(fill=tk.BOTH, expand=True, padx=20, pady=20)
+        main_frame.pack(fill=tk.BOTH, expand=True, padx=15, pady=15)  # Reduced from 20,20 to 15,15
         
         # Title
         title_label = tk.Label(
             main_frame,
             text="🚦 Traffic Sign Detector",
-            font=("Arial", 24, "bold"),
+            font=("Arial", 20, "bold"),  # Reduced from 24 to 20
             bg='#2c3e50',
             fg='#ecf0f1'
         )
-        title_label.pack(pady=(0, 20))
+        title_label.pack(pady=(0, 15))  # Reduced from 20 to 15
         
         # Control panel
         control_frame = tk.Frame(main_frame, bg='#34495e', relief=tk.RAISED, bd=2)
-        control_frame.pack(fill=tk.X, pady=(0, 20))
+        control_frame.pack(fill=tk.X, pady=(0, 15))  # Reduced from 20 to 15
         
         # Buttons
         button_frame = tk.Frame(control_frame, bg='#34495e')
-        button_frame.pack(pady=15)
+        button_frame.pack(pady=10)  # Reduced from 15 to 10
         
         # Load Image Button
         self.load_btn = tk.Button(
             button_frame,
             text="📁 Load Image",
             command=self.load_image,
-            font=("Arial", 12, "bold"),
+            font=("Arial", 11, "bold"),  # Reduced from 12 to 11
             bg='#3498db',
             fg='white',
             relief=tk.FLAT,
-            padx=20,
-            pady=10,
+            padx=15,  # Reduced from 20 to 15
+            pady=8,   # Reduced from 10 to 8
             cursor='hand2'
         )
         self.load_btn.pack(side=tk.LEFT, padx=10)
@@ -80,12 +80,12 @@ class TrafficSignDetectorGUI:
             button_frame,
             text="🔍 Predict",
             command=self.predict_image,
-            font=("Arial", 12, "bold"),
+            font=("Arial", 11, "bold"),  # Reduced from 12 to 11
             bg='#27ae60',
             fg='white',
             relief=tk.FLAT,
-            padx=20,
-            pady=10,
+            padx=15,  # Reduced from 20 to 15
+            pady=8,   # Reduced from 10 to 8
             cursor='hand2',
             state=tk.DISABLED
         )
@@ -96,12 +96,12 @@ class TrafficSignDetectorGUI:
             button_frame,
             text="🗑️ Clear Image",  # Changed from "🔄 Reset" to "🗑️ Clear Image"
             command=self.reset_image,
-            font=("Arial", 12, "bold"),
+            font=("Arial", 11, "bold"),  # Reduced from 12 to 11
             bg='#e74c3c',
             fg='white',
             relief=tk.FLAT,
-            padx=20,
-            pady=10,
+            padx=15,  # Reduced from 20 to 15
+            pady=8,   # Reduced from 10 to 8
             cursor='hand2',
             state=tk.DISABLED
         )
@@ -109,7 +109,7 @@ class TrafficSignDetectorGUI:
         
         # Confidence slider
         confidence_frame = tk.Frame(control_frame, bg='#34495e')
-        confidence_frame.pack(pady=(0, 15))
+        confidence_frame.pack(pady=(0, 10))  # Reduced from 15 to 10
         
         tk.Label(
             confidence_frame,
@@ -136,7 +136,7 @@ class TrafficSignDetectorGUI:
         
         # Image display area
         image_frame = tk.Frame(main_frame, bg='#34495e', relief=tk.SUNKEN, bd=2)
-        image_frame.pack(fill=tk.BOTH, expand=True)
+        image_frame.pack(fill=tk.BOTH, expand=True, pady=(0, 10))  # Reduced bottom padding from 0 to 10
         
         # Canvas for image display
         self.canvas = tk.Canvas(
@@ -144,31 +144,31 @@ class TrafficSignDetectorGUI:
             bg='#34495e',
             highlightthickness=0
         )
-        self.canvas.pack(fill=tk.BOTH, expand=True, padx=10, pady=10)
+        self.canvas.pack(fill=tk.BOTH, expand=True, padx=8, pady=8)  # Reduced from 10,10 to 8,8
         
         # Results area
         results_frame = tk.Frame(main_frame, bg='#34495e', relief=tk.SUNKEN, bd=2)
-        results_frame.pack(fill=tk.X, pady=(10, 0))
+        results_frame.pack(fill=tk.X, pady=(5, 0))  # Reduced from 10,0 to 5,0
         
         tk.Label(
             results_frame,
             text="Detection Results:",
-            font=("Arial", 12, "bold"),
+            font=("Arial", 10, "bold"),  # Reduced from 12 to 10
             bg='#34495e',
             fg='#ecf0f1'
-        ).pack(anchor=tk.W, padx=10, pady=(10, 5))
+        ).pack(anchor=tk.W, padx=8, pady=(8, 3))  # Reduced padding from 10,10,5 to 8,8,3
         
         # Text widget for results
         self.results_text = tk.Text(
             results_frame,
-            height=4,  # Reduced from 6 to give more space to image
-            font=("Arial", 10),
+            height=3,  # Reduced from 4 to give even more space to image
+            font=("Arial", 9),  # Reduced font size from 10 to 9
             bg='#2c3e50',
             fg='#ecf0f1',
             relief=tk.FLAT,
             wrap=tk.WORD
         )
-        self.results_text.pack(fill=tk.X, padx=10, pady=(0, 10))
+        self.results_text.pack(fill=tk.X, padx=8, pady=(0, 8))  # Reduced from 10,0,10 to 8,0,8
         
         # Bind hover effects
         self.bind_hover_effects()
@@ -358,18 +358,20 @@ class TrafficSignDetectorGUI:
             # Draw bounding box
             cv2.rectangle(img_with_boxes, (x1_scaled, y1_scaled), (x2_scaled, y2_scaled), color, 2)
             
-            # Draw label background
+            # Draw label background with smaller font
             label = f"{detection['class_name']} {detection['confidence']:.2f}"
-            (label_width, label_height), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.6, 2)
+            (label_width, label_height), _ = cv2.getTextSize(label, cv2.FONT_HERSHEY_SIMPLEX, 0.5, 1)  # Reduced font size from 0.6 to 0.5 and thickness from 2 to 1
             
+            # Adjust label position to fit better
+            label_y = max(y1_scaled - 5, label_height + 5)  # Ensure label doesn't go off screen
             cv2.rectangle(img_with_boxes, 
-                         (x1_scaled, y1_scaled - label_height - 10),
-                         (x1_scaled + label_width, y1_scaled),
+                         (x1_scaled, label_y - label_height - 5),
+                         (x1_scaled + label_width + 5, label_y),
                          color, -1)
             
-            # Draw label text
-            cv2.putText(img_with_boxes, label, (x1_scaled, y1_scaled - 5),
-                       cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
+            # Draw label text with smaller font
+            cv2.putText(img_with_boxes, label, (x1_scaled + 2, label_y - 2),
+                       cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)  # Reduced font size and thickness
         
         # Display the image with boxes
         self.display_image(img_with_boxes)
